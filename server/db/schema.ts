@@ -1,4 +1,4 @@
-import { bigserial, integer, pgTable, text, timestamp, boolean } from "drizzle-orm/pg-core";
+import { bigserial, integer, pgTable, text, timestamp, boolean, primaryKey } from "drizzle-orm/pg-core";
 
 export const services = pgTable("services", {
   id: bigserial("id", { mode: "number" }).primaryKey(),
@@ -8,6 +8,7 @@ export const services = pgTable("services", {
 });
 
 export const bookings = pgTable("bookings", {
+  id: bigserial("id", { mode: "number" }).primaryKey(),
   code: text("code").notNull().unique(),
   serviceId: integer("service_id").references(() => services.id),
   startsAt: timestamp("starts_at"),
@@ -19,4 +20,6 @@ export const bookings = pgTable("bookings", {
   isEmergency: boolean("is_emergency").notNull().default(false),
   status: text("status").notNull().default("pending"),
   createdAt: timestamp("created_at").notNull().defaultNow(),
-});
+}, (table) => [
+   primaryKey({ columns: [table.id, table.serviceId] }),
+]);
