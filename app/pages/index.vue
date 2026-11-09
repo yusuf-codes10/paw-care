@@ -1,11 +1,11 @@
 <script setup lang="ts">
-const menuOpen = ref(false);
+const menuOpen = ref(false)
 
 const links = [
-  { label: "Services", href: "#services" },
-  { label: "About", href: "#about" },
-  { label: "Contact", href: "#contact" },
-];
+  { label: 'Services', href: '#services' },
+  { label: 'About', href: '#about' },
+  { label: 'Contact', href: '#contact' }
+]
 </script>
 
 <template>
@@ -20,8 +20,7 @@ const links = [
       >
         <span
           class="grid size-10 place-items-center rounded-full bg-emerald-600 text-lg text-white"
-          >🐾</span
-        >
+        >🐾</span>
         PawCare
       </NuxtLink>
 
@@ -69,9 +68,10 @@ const links = [
         >
           {{ link.label }}
         </a>
-        <a href="tel:+213000000000" class="font-semibold text-red-600"
-          >Emergency</a
-        >
+        <a
+          href="tel:+213000000000"
+          class="font-semibold text-red-600"
+        >Emergency</a>
         <NuxtLink
           to="/book"
           class="rounded-full bg-emerald-600 px-5 py-3 text-center font-semibold text-white"
@@ -120,15 +120,21 @@ const links = [
 
         <div class="mt-10 flex gap-8 text-sm text-stone-500">
           <div>
-            <p class="text-2xl font-bold text-emerald-900">12+</p>
+            <p class="text-2xl font-bold text-emerald-900">
+              12+
+            </p>
             Years of care
           </div>
           <div>
-            <p class="text-2xl font-bold text-emerald-900">5k+</p>
+            <p class="text-2xl font-bold text-emerald-900">
+              5k+
+            </p>
             Happy pets
           </div>
           <div>
-            <p class="text-2xl font-bold text-emerald-900">24/7</p>
+            <p class="text-2xl font-bold text-emerald-900">
+              24/7
+            </p>
             Emergency line
           </div>
         </div>
@@ -138,7 +144,7 @@ const links = [
       <div class="relative mx-auto h-[26rem] w-full max-w-md md:h-[30rem]">
         <div
           class="absolute inset-0 rotate-3 rounded-[3rem] bg-amber-200"
-        ></div>
+        />
 
         <div
           class="absolute inset-x-6 inset-y-0 grid place-items-center overflow-hidden rounded-[3rem] bg-gradient-to-br from-emerald-300 to-emerald-500 text-9xl shadow-xl"
@@ -161,7 +167,7 @@ const links = [
         <div
           class="absolute -bottom-4 right-6 flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-medium shadow-lg"
         >
-          <span class="size-2.5 rounded-full bg-emerald-500"></span>
+          <span class="size-2.5 rounded-full bg-emerald-500" />
           Open today · 9:00 to 18:00
         </div>
       </div>
