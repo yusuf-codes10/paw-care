@@ -65,7 +65,6 @@ const inputClass = 'w-full rounded-xl border border-line bg-card px-4 py-3 text-
         >
           ← Back home
         </NuxtLink>
-        <UColorModeButton />
       </div>
     </header>
 
