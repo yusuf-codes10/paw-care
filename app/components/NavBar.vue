@@ -1,4 +1,12 @@
-<script setup></script>
+<script setup>
+const menuOpen = ref(false)
+
+const links = [
+  { label: 'Services', href: '#services' },
+  { label: 'About', href: '#about' },
+  { label: 'Contact', href: '#contact' }
+]
+</script>
 
 <template>
   <header
