@@ -8,6 +8,7 @@ import {
   index,
   bigint
 } from 'drizzle-orm/pg-core'
+import type { BookingStatus } from '../../shared/types/bookings'
 
 export const services = pgTable('services', {
   id: bigserial('id', { mode: 'number' }).primaryKey(),
@@ -31,7 +32,7 @@ export const bookings = pgTable(
     petSpecies: text('pet_species').notNull(),
     notes: text('notes'),
     isEmergency: boolean('is_emergency').notNull().default(false),
-    status: text('status').notNull().default('pending'),
+    status: text('status').$type<BookingStatus>().notNull().default('pending'),
     createdAt: timestamp('created_at').notNull().defaultNow()
   },
   table => [
