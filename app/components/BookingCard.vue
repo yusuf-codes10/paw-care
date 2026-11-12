@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import type { Booking } from '../../shared/types/bookings'
+
 const props = defineProps<{
   booking: Booking
 }>()
