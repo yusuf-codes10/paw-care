@@ -141,6 +141,10 @@ const bookingsData = (id: Record<string, number>) => [
 const seed = async () => {
   console.log('🌱 Seeding services...')
 
+  // we can re-run the seed
+  await db.delete(bookings)
+  await db.delete(services)
+
   const insertedServices = await db
     .insert(services)
     .values(servicesData)
