@@ -1,8 +1,9 @@
 // seeding some data for later
 import { db } from './index'
 import { services, bookings } from './schema'
+import type { NewBooking, NewService } from './schema'
 
-const servicesData = [
+const servicesData: NewService[] = [
   { name: 'General checkup', durationMin: 20, price: 2000 },
   { name: 'Vaccination', durationMin: 15, price: 1500 },
   { name: 'Surgery consultation', durationMin: 45, price: 4000 },
@@ -15,7 +16,7 @@ const servicesData = [
   { name: 'Nutrition consultation', durationMin: 30, price: 1800 }
 ]
 
-const bookingsData = (id: Record<string, number>) => [
+const bookingsData = (id: Record<string, number>): NewBooking[] => [
   {
     code: 'demo000001',
     serviceId: id['Vaccination'],

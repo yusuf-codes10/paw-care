@@ -40,3 +40,9 @@ export const bookings = pgTable(
     index('bookings_status_idx').on(table.status)
   ]
 )
+
+// annotating the types from the db schema
+export type NewService = typeof services.$inferInsert
+export type NewBooking = typeof bookings.$inferInsert
+export type ServiceRow = typeof services.$inferSelect
+export type BookingRow = typeof bookings.$inferSelect
