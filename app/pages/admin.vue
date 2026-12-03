@@ -72,7 +72,6 @@ const onDecline = (id: number) => {
         >
           ← Back to site
         </NuxtLink>
-        <UColorModeButton />
       </div>
     </header>
 

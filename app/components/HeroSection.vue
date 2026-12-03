@@ -1,10 +1,10 @@
 <template>
   <section
-    class="mx-auto grid max-w-6xl items-center gap-12 px-6 pb-20 pt-8 md:grid-cols-2 md:pt-16"
+    class="mx-auto grid max-w-6xl bg-canvas items-center gap-12 px-6 pb-20 pt-8 md:grid-cols-2 md:pt-16"
   >
     <div>
       <span
-        class="inline-block rounded-full bg-brand-soft px-4 py-1.5 text-sm font-medium text-heading"
+        class="inline-block rounded-full px-4 py-1.5 text-sm font-medium text-heading"
       >
         Trusted vet care, close to home
       </span>
