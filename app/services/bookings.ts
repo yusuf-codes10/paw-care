@@ -5,5 +5,8 @@ export const bookingsService = {
     $fetch<{ code: string }>('/api/bookings', { method: 'POST', body: input }),
 
   getByCode: (code: string) =>
-    $fetch<Booking>(`/api/bookings/${code}`)
+    $fetch<Booking>(`/api/bookings/${code}`),
+
+  getAll: () =>
+    $fetch<Booking[]>(`/api/bookings`)
 }
