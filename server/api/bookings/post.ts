@@ -1,7 +1,7 @@
 import { nanoid } from 'nanoid'
-import { db } from '../db'
-import { bookings } from '../db/schema'
-import { createBookingSchema } from '../../shared/schemas/bookings'
+import { db } from '../../db'
+import { bookings } from '../../db/schema'
+import { createBookingSchema } from '../../../shared/schemas/bookings'
 
 // zod schemas defined outside
 export default defineEventHandler(async (event) => {
