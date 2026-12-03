@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { bookingsService } from '../services/bookings'
+
 type Filter = 'all' | Booking['status']
 
 // TODO: fill from the API call later
@@ -24,6 +26,11 @@ const visible = computed(() =>
     })
 )
 
+const loadBookings = async () => {
+  bookings.value = await bookingsService.getAll()
+  console.log('BOOKINGS: ', bookings.value)
+}
+
 const onConfirm = (id: number) => {
   // TODO: PATCH /api/admin/bookings/[id]
   console.log('confirm', id)
@@ -33,6 +40,8 @@ const onDecline = (id: number) => {
   // TODO: PATCH /api/admin/bookings/[id]
   console.log('decline', id)
 }
+
+onMounted(loadBookings)
 </script>
 
 <template>
