@@ -1,4 +1,4 @@
-import type { CreateBookingInput } from '#/shared/schemas/bookings'
+import type { CreateBookingInput } from '#shared/schemas/bookings'
 
 export const bookingsService = {
   create: (input: CreateBookingInput) =>
