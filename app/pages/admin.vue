@@ -3,8 +3,9 @@ import { bookingsService } from '../services/bookings'
 
 type Filter = 'all' | Booking['status']
 
-// TODO: fill from the API call later
-const bookings = ref<Booking[]>([])
+// rendering on the server (SSR) with useAsyncData
+const { data } = await useAsyncData('bookings', () => bookingsService.getAll())
+const bookings = computed(() => data.value ?? [])
 
 const filter = ref<Filter>('all')
 const filters: Filter[] = ['all', 'pending', 'confirmed', 'declined']
@@ -26,11 +27,6 @@ const visible = computed(() =>
     })
 )
 
-const loadBookings = async () => {
-  bookings.value = await bookingsService.getAll()
-  console.log('BOOKINGS: ', bookings.value)
-}
-
 const onConfirm = (id: number) => {
   // TODO: PATCH /api/admin/bookings/[id]
   console.log('confirm', id)
@@ -40,8 +36,6 @@ const onDecline = (id: number) => {
   // TODO: PATCH /api/admin/bookings/[id]
   console.log('decline', id)
 }
-
-onMounted(loadBookings)
 </script>
 
 <template>
