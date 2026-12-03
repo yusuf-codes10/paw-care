@@ -4,7 +4,10 @@ import { bookingsService } from '../services/bookings'
 type Filter = 'all' | Booking['status']
 
 // rendering on the server (SSR) with useAsyncData
-const { data } = await useAsyncData('bookings', () => bookingsService.getAll())
+// TODO: keeping refresh when the booking data is changed
+const { data, pending, refresh } = await useAsyncData('bookings', () =>
+  bookingsService.getAll()
+)
 const bookings = computed(() => data.value ?? [])
 
 const filter = ref<Filter>('all')
@@ -41,16 +44,24 @@ const onDecline = (id: number) => {
 <template>
   <div class="min-h-screen bg-canvas text-ink">
     <!-- Demo banner -->
-    <div class="bg-brand-soft px-6 py-2 text-center text-sm font-medium text-heading">
+    <div
+      class="bg-brand-soft px-6 py-2 text-center text-sm font-medium text-heading"
+    >
       Demo mode: this is what the clinic owner sees. Data resets daily.
     </div>
 
     <!-- Header -->
-    <header class="mx-auto flex max-w-4xl items-center justify-between px-6 py-5">
+    <header
+      class="mx-auto flex max-w-4xl items-center justify-between px-6 py-5"
+    >
       <div class="flex items-center gap-2 text-xl font-bold text-heading">
-        <span class="grid size-10 place-items-center rounded-full bg-brand text-lg text-white">🐾</span>
+        <span
+          class="grid size-10 place-items-center rounded-full bg-brand text-lg text-white"
+        >🐾</span>
         PawCare
-        <span class="rounded-full bg-card px-3 py-0.5 text-xs font-semibold text-ink-muted">
+        <span
+          class="rounded-full bg-card px-3 py-0.5 text-xs font-semibold text-ink-muted"
+        >
           Dashboard
         </span>
       </div>
@@ -108,15 +119,28 @@ const onDecline = (id: number) => {
           :key="f"
           type="button"
           class="rounded-full border-2 px-4 py-1.5 text-sm font-medium capitalize transition hover:border-brand/60"
-          :class="filter === f ? 'border-brand bg-brand text-white hover:border-brand' : 'border-transparent bg-card'"
+          :class="
+            filter === f
+              ? 'border-brand bg-brand text-white hover:border-brand'
+              : 'border-transparent bg-card'
+          "
           @click="filter = f"
         >
           {{ f }} ({{ counts[f] }})
         </button>
       </div>
 
+      <div
+        v-if="pending"
+        class="rounded-2xl bg-card p-10 text-center text-ink-muted"
+      >
+        Loading appointments...
+      </div>
       <!-- List -->
-      <div class="mt-6 space-y-4">
+      <div
+        v-else
+        class="mt-6 space-y-4"
+      >
         <BookingCard
           v-for="booking in visible"
           :key="booking.id"
