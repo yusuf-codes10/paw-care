@@ -8,5 +8,8 @@ export const bookingsService = {
     $fetch<Booking>(`/api/bookings/${code}`),
 
   getAll: () =>
-    $fetch<Booking[]>(`/api/bookings`)
+    $fetch<Booking[]>(`/api/bookings`),
+
+  accept: (id: number, status: 'confirmed' | 'declined') =>
+    $fetch<Booking>(`/api/bookings/${id}`, { method: 'PATCH', body: status })
 }
