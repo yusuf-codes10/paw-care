@@ -5,5 +5,6 @@
     <!-- Hero -->
     <HeroSection />
     <ServiceSection />
+    <AboutSection />
   </div>
 </template>
