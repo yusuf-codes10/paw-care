@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="PawCare">
+  <defs>
+    <g id="paw" fill="#ffffff">
+      <ellipse cx="0" cy="6" rx="6.5" ry="5.2" />
+      <ellipse cx="-7.5" cy="-1" rx="2.4" ry="3.2" transform="rotate(-20 -7.5 -1)" />
+      <ellipse cx="-2.8" cy="-5.5" rx="2.5" ry="3.4" transform="rotate(-6 -2.8 -5.5)" />
+      <ellipse cx="2.8" cy="-5.5" rx="2.5" ry="3.4" transform="rotate(6 2.8 -5.5)" />
+      <ellipse cx="7.5" cy="-1" rx="2.4" ry="3.2" transform="rotate(20 7.5 -1)" />
+    </g>
+  </defs>
+
+  <circle cx="32" cy="32" r="32" fill="#10b981" />
+
+  <use href="#paw" transform="translate(23 42) rotate(25)" />
+  <use href="#paw" transform="translate(41 22) rotate(25)" />
+</svg>
