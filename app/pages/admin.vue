@@ -33,12 +33,14 @@ const visible = computed(() =>
 const onConfirm = async (id: number) => {
   // TODO: PATCH /api/admin/bookings/[id]
   await bookingsService.accept(id)
+  await refresh()
   console.log('confirm', id)
 }
 
 const onDecline = async (id: number) => {
   // TODO: PATCH /api/admin/bookings/[id]
   await bookingsService.decline(id)
+  await refresh()
   console.log('decline', id)
 }
 </script>
