@@ -4,7 +4,7 @@
 
 **[→ Live Demo](https://your-pawcare-demo.vercel.app)**
 
-![PawCare preview](./paw-care.png)
+![PawCare preview](/paw-care.png)
 
 ---
 
