@@ -1,6 +1,6 @@
 <template>
   <section
-    class="mx-auto grid max-w-6xl items-center gap-12 px-6 pb-20 pt-8 md:grid-cols-2 md:pt-16"
+    class="mx-auto min-h-[calc(100dvh-80px)] grid max-w-6xl items-center gap-12 px-6 pb-20 pt-8 md:grid-cols-2 md:pt-16"
   >
     <div>
       <span
