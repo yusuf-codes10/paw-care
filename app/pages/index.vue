@@ -4,5 +4,6 @@
   <div class="min-h-screen bg-canvas text-stone-800">
     <!-- Hero -->
     <HeroSection />
+    <ServiceSection />
   </div>
 </template>
