@@ -1,7 +1,11 @@
 <script setup lang="ts">
-// TODO: fill from service api ca;;
-const services = ref<Service[]>([])
+import { servicesService } from '../services/services'
 
+const { data: services } = await useAsyncData(
+  'services',
+  () => servicesService.getAll(),
+  { default: () => [] }
+)
 // Group into pairs: each row is 2 cards + 1 image block
 const rows = computed(() => {
   const out: Service[][] = []
@@ -18,7 +22,9 @@ const rows = computed(() => {
     class="mx-auto max-w-6xl scroll-mt-24 px-6 py-20"
   >
     <div class="mx-auto max-w-2xl text-center">
-      <span class="inline-block rounded-full bg-brand-soft px-4 py-1.5 text-sm font-medium text-heading">
+      <span
+        class="inline-block rounded-full bg-brand-soft px-4 py-1.5 text-sm font-medium text-heading"
+      >
         Our services
       </span>
       <h2 class="mt-5 text-3xl font-extrabold text-heading md:text-5xl">
