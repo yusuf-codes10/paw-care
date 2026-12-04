@@ -6,5 +6,6 @@
     <HeroSection />
     <ServiceSection />
     <AboutSection />
+    <ContactSection />
   </div>
 </template>
