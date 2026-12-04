@@ -1,6 +1,6 @@
 <template>
   <section
-    class="mx-auto grid max-w-6xl bg-canvas items-center gap-12 px-6 pb-20 pt-8 md:grid-cols-2 md:pt-16"
+    class="mx-auto grid max-w-6xl items-center gap-12 px-6 pb-20 pt-8 md:grid-cols-2 md:pt-16"
   >
     <div>
       <span
@@ -80,7 +80,7 @@
       </div>
 
       <div
-        class="absolute -bottom-4 right-6 flex items-center gap-2 rounded-full bg-card px-4 py-2 text-sm font-medium shadow-lg"
+        class="absolute -bottom-4 right-6 flex items-center gap-2 rounded-full text-heading bg-card px-4 py-2 text-sm font-medium shadow-lg"
       >
         <span class="size-2.5 rounded-full bg-brand" />
         Open today · 9:00 to 18:00
