@@ -30,13 +30,15 @@ const visible = computed(() =>
     })
 )
 
-const onConfirm = (id: number) => {
+const onConfirm = async (id: number) => {
   // TODO: PATCH /api/admin/bookings/[id]
+  await bookingsService.accept(id)
   console.log('confirm', id)
 }
 
-const onDecline = (id: number) => {
+const onDecline = async (id: number) => {
   // TODO: PATCH /api/admin/bookings/[id]
+  await bookingsService.decline(id)
   console.log('decline', id)
 }
 </script>
