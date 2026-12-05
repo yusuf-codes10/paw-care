@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { servicesService } from '../services/services'
 import { bookingsService } from '../services/bookings'
+import type { FetchError } from 'ofetch'
 
 const route = useRoute()
 
@@ -10,12 +11,23 @@ const { data: services } = await useAsyncData(
   { default: () => [] }
 )
 
-// petSpecies: 'Dog' as (typeof PET_SPECIES)[number],
-
 const species = ['Dog', 'Cat', 'Bird', 'Rabbit', 'Other']
 
 // TODO: generate from working hours, minus slots already booked
-const slots = ['09:00', '09:30', '10:00', '10:30', '11:00', '11:30', '14:00', '14:30', '15:00', '15:30', '16:00', '16:30']
+const slots = [
+  '09:00',
+  '09:30',
+  '10:00',
+  '10:30',
+  '11:00',
+  '11:30',
+  '14:00',
+  '14:30',
+  '15:00',
+  '15:30',
+  '16:00',
+  '16:30'
+]
 
 const isEmergency = ref(route.query.emergency === '1')
 
@@ -30,7 +42,9 @@ const form = reactive({
   notes: ''
 })
 
-const selectedService = computed(() => services.value.find(s => s.id === form.serviceId))
+const selectedService = computed(() =>
+  services.value.find(s => s.id === form.serviceId)
+)
 
 const today = new Date().toISOString().split('T')[0]
 
@@ -43,26 +57,41 @@ const submit = async () => {
   try {
     const { code } = isEmergency.value
       ? await bookingsService.create({ ...rest, isEmergency: true })
-      : await bookingsService.create({ ...rest, isEmergency: false, serviceId: serviceId!, date, time })
+      : await bookingsService.create({
+          ...rest,
+          isEmergency: false,
+          serviceId: serviceId!,
+          date,
+          time
+        })
 
     await navigateTo(`/booking/${code}`)
+  } catch (e) {
+    const error = e as FetchError
+    console.log(error.data?.data) // the Zod issues array
+    throw error
   } finally {
     submitting.value = false
   }
 }
 
-const inputClass = 'w-full rounded-xl border border-line bg-card px-4 py-3 text-ink outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/30'
+const inputClass
+  = 'w-full rounded-xl border border-line bg-card px-4 py-3 text-ink outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/30'
 </script>
 
 <template>
   <div class="min-h-screen bg-canvas text-ink">
     <!-- Top bar -->
-    <header class="mx-auto flex max-w-3xl items-center justify-between px-6 py-5">
+    <header
+      class="mx-auto flex max-w-3xl items-center justify-between px-6 py-5"
+    >
       <NuxtLink
         to="/"
         class="flex items-center gap-2 text-xl font-bold text-heading"
       >
-        <span class="grid size-10 place-items-center rounded-full bg-brand text-lg text-white">🐾</span>
+        <span
+          class="grid size-10 place-items-center rounded-full bg-brand text-lg text-white"
+        >🐾</span>
         PawCare
       </NuxtLink>
       <div class="flex items-center gap-4">
@@ -77,10 +106,14 @@ const inputClass = 'w-full rounded-xl border border-line bg-card px-4 py-3 text-
 
     <main class="mx-auto max-w-3xl px-6 pb-20">
       <h1 class="text-3xl font-extrabold text-heading md:text-4xl">
-        {{ isEmergency ? 'Emergency request' : 'Book an appointment' }}
+        {{ isEmergency ? "Emergency request" : "Book an appointment" }}
       </h1>
       <p class="mt-2 text-ink-muted">
-        {{ isEmergency ? 'Tell us what is happening and we will get back to you right away.' : 'Pick a service, choose a time, and tell us about your pet.' }}
+        {{
+          isEmergency
+            ? "Tell us what is happening and we will get back to you right away."
+            : "Pick a service, choose a time, and tell us about your pet."
+        }}
       </p>
 
       <!-- Emergency banner -->
@@ -114,7 +147,11 @@ const inputClass = 'w-full rounded-xl border border-line bg-card px-4 py-3 text-
               :key="service.id"
               type="button"
               class="rounded-2xl border-2 bg-card p-4 text-start transition hover:border-brand/60"
-              :class="form.serviceId === service.id ? 'border-brand bg-brand-soft' : 'border-transparent'"
+              :class="
+                form.serviceId === service.id
+                  ? 'border-brand bg-brand-soft'
+                  : 'border-transparent'
+              "
               @click="form.serviceId = service.id"
             >
               <p class="font-semibold">
@@ -148,7 +185,11 @@ const inputClass = 'w-full rounded-xl border border-line bg-card px-4 py-3 text-
               :key="slot"
               type="button"
               class="rounded-xl border-2 bg-card py-2.5 text-sm font-medium transition hover:border-brand/60"
-              :class="form.time === slot ? 'border-brand bg-brand text-white hover:border-brand' : 'border-transparent'"
+              :class="
+                form.time === slot
+                  ? 'border-brand bg-brand text-white hover:border-brand'
+                  : 'border-transparent'
+              "
               @click="form.time = slot"
             >
               {{ slot }}
@@ -159,7 +200,7 @@ const inputClass = 'w-full rounded-xl border border-line bg-card px-4 py-3 text-
         <!-- 3. Details -->
         <section>
           <h2 class="mb-3 text-lg font-bold text-heading">
-            {{ isEmergency ? 'Your details' : '3. Your details' }}
+            {{ isEmergency ? "Your details" : "3. Your details" }}
           </h2>
           <div class="grid gap-4 sm:grid-cols-2">
             <input
@@ -199,7 +240,11 @@ const inputClass = 'w-full rounded-xl border border-line bg-card px-4 py-3 text-
           <textarea
             v-model="form.notes"
             rows="4"
-            :placeholder="isEmergency ? 'What is happening?' : 'Anything we should know? (optional)'"
+            :placeholder="
+              isEmergency
+                ? 'What is happening?'
+                : 'Anything we should know? (optional)'
+            "
             :required="isEmergency"
             class="mt-4"
             :class="inputClass"
@@ -213,20 +258,29 @@ const inputClass = 'w-full rounded-xl border border-line bg-card px-4 py-3 text-
             class="mb-4 flex items-center justify-between"
           >
             <span class="text-ink-muted">
-              {{ selectedService ? selectedService.name : 'No service selected' }}
+              {{
+                selectedService ? selectedService.name : "No service selected"
+              }}
             </span>
             <span class="text-xl font-bold text-brand">
-              {{ selectedService ? `${selectedService.price} DA` : '—' }}
+              {{ selectedService ? `${selectedService.price} DA` : "—" }}
             </span>
           </div>
 
           <button
             type="submit"
-            :disabled="submitting || (!isEmergency && (!form.serviceId || !form.date || !form.time))"
+            :disabled="
+              submitting
+                || (!isEmergency && (!form.serviceId || !form.date || !form.time))
+            "
             class="w-full rounded-full px-8 py-4 text-lg font-semibold text-white shadow-lg transition disabled:cursor-not-allowed disabled:opacity-50"
-            :class="isEmergency ? 'bg-danger shadow-danger/30 hover:bg-danger/90' : 'bg-brand shadow-brand/30 hover:bg-brand-hover'"
+            :class="
+              isEmergency
+                ? 'bg-danger shadow-danger/30 hover:bg-danger/90'
+                : 'bg-brand shadow-brand/30 hover:bg-brand-hover'
+            "
           >
-            {{ isEmergency ? 'Send emergency request' : 'Confirm appointment' }}
+            {{ isEmergency ? "Send emergency request" : "Confirm appointment" }}
           </button>
 
           <button
@@ -235,7 +289,9 @@ const inputClass = 'w-full rounded-xl border border-line bg-card px-4 py-3 text-
             :class="isEmergency ? 'text-brand' : 'text-danger'"
             @click="isEmergency = !isEmergency"
           >
-            {{ isEmergency ? '← Back to normal booking' : 'This is an emergency' }}
+            {{
+              isEmergency ? "← Back to normal booking" : "This is an emergency"
+            }}
           </button>
         </section>
       </form>
