@@ -36,7 +36,7 @@ const form = reactive({
   notes: ''
 })
 
-const selectedService = computed(() => services.find(s => s.id === form.serviceId))
+const selectedService = computed(() => services.value.find(s => s.id === form.serviceId))
 
 const today = new Date().toISOString().split('T')[0]
 
@@ -122,7 +122,7 @@ const inputClass = 'w-full rounded-xl border border-line bg-card px-4 py-3 text-
                 {{ service.name }}
               </p>
               <p class="mt-1 text-sm text-ink-muted">
-                {{ service.duration }} min
+                {{ service.durationMin }} min
               </p>
               <p class="mt-2 font-bold text-brand">
                 {{ service.price }} DA
