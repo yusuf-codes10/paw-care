@@ -1,14 +1,22 @@
 <script setup lang="ts">
+import { servicesService } from '../services/services'
+
 const route = useRoute()
 
+const { data: services } = await useAsyncData(
+  'services',
+  () => servicesService.getAll(),
+  { default: () => [] }
+)
+
 // TODO: replace with data from GET /api/services
-const services = [
-  { id: 1, name: 'General checkup', duration: 20, price: 2000 },
-  { id: 2, name: 'Vaccination', duration: 15, price: 1500 },
-  { id: 3, name: 'Surgery consultation', duration: 45, price: 4000 },
-  { id: 4, name: 'Grooming', duration: 60, price: 3000 },
-  { id: 5, name: 'Home visit', duration: 60, price: 6000 }
-]
+// const services = [
+//   { id: 1, name: 'General checkup', duration: 20, price: 2000 },
+//   { id: 2, name: 'Vaccination', duration: 15, price: 1500 },
+//   { id: 3, name: 'Surgery consultation', duration: 45, price: 4000 },
+//   { id: 4, name: 'Grooming', duration: 60, price: 3000 },
+//   { id: 5, name: 'Home visit', duration: 60, price: 6000 }
+// ]
 
 const species = ['Dog', 'Cat', 'Bird', 'Rabbit', 'Other']
 
