@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { servicesService } from '../services/services'
+import { bookingsService } from '../services/bookings'
 
 const route = useRoute()
 
@@ -9,14 +10,7 @@ const { data: services } = await useAsyncData(
   { default: () => [] }
 )
 
-// TODO: replace with data from GET /api/services
-// const services = [
-//   { id: 1, name: 'General checkup', duration: 20, price: 2000 },
-//   { id: 2, name: 'Vaccination', duration: 15, price: 1500 },
-//   { id: 3, name: 'Surgery consultation', duration: 45, price: 4000 },
-//   { id: 4, name: 'Grooming', duration: 60, price: 3000 },
-//   { id: 5, name: 'Home visit', duration: 60, price: 6000 }
-// ]
+// petSpecies: 'Dog' as (typeof PET_SPECIES)[number],
 
 const species = ['Dog', 'Cat', 'Bird', 'Rabbit', 'Other']
 
@@ -32,7 +26,7 @@ const form = reactive({
   customerName: '',
   phone: '',
   petName: '',
-  petSpecies: 'Dog',
+  petSpecies: 'Dog' as (typeof PET_SPECIES)[number],
   notes: ''
 })
 
@@ -43,13 +37,18 @@ const today = new Date().toISOString().split('T')[0]
 const submitting = ref(false)
 
 const submit = async () => {
+  const { serviceId, date, time, ...rest } = form
+
   submitting.value = true
+  try {
+    const { code } = isEmergency.value
+      ? await bookingsService.create({ ...rest, isEmergency: true })
+      : await bookingsService.create({ ...rest, isEmergency: false, serviceId: serviceId!, date, time })
 
-  // TODO: const { code } = await $fetch('/api/bookings', { method: 'POST', body: { ...form, isEmergency: isEmergency.value } })
-  // TODO: await navigateTo(`/booking/${code}`)
-  console.log({ ...form, isEmergency: isEmergency.value })
-
-  submitting.value = false
+    await navigateTo(`/booking/${code}`)
+  } finally {
+    submitting.value = false
+  }
 }
 
 const inputClass = 'w-full rounded-xl border border-line bg-card px-4 py-3 text-ink outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/30'
